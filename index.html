@@ -204,6 +204,16 @@ h1{font-size:25px} .log h2,.chart h2{font-size:18px}
 .seg button{display:inline-flex;align-items:center;gap:4px}
 .mini-dog svg{width:22px;height:22px;display:block}
 .sheet .sync{margin:2px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.foot .draw-act{flex:none;flex-wrap:nowrap;gap:6px}
+.foot .draw-act[hidden]{display:none}
+.foot .draw-act .btn{height:40px;padding:0 14px}
+.q.compact{min-height:0;padding:44px 16px 14px;gap:2px}
+.prac{height:40px;padding:0 18px;margin:2px 0 6px}
+.prac:not(.primary){border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+.done{white-space:nowrap}
+.q.compact .big{font-size:52px!important}
+.pad{width:min(100%,300px)}
+@supports (height:100svh){.pad{width:min(100%,300px,max(210px,calc(100svh - 470px)))}}
 @media (max-width:440px){#h-ko{display:none}.mascot svg+svg{display:none}}
 @media (prefers-reduced-motion:reduce){.bar div,.toast,.card{transition:none}.hop,.shake{animation:none}}
 </style>
@@ -246,6 +256,14 @@ h1{font-size:25px} .log h2,.chart h2{font-size:18px}
   <div class="foot">
     <span class="buddy" id="buddy" aria-hidden="true"></span>
     <span class="fb" id="fb"></span>
+    <div class="draw-act" id="dr-act1" hidden>
+      <button class="btn" type="button" id="dr-clr">지우기</button>
+      <button class="btn primary" type="button" id="dr-chk">정답 확인</button>
+    </div>
+    <div class="draw-act" id="dr-act2" hidden>
+      <button class="btn" type="button" id="dr-no">틀렸어요</button>
+      <button class="btn primary" type="button" id="dr-ok">맞았어요</button>
+    </div>
     <button class="btn mini so-btn" id="so-btn" type="button">획순</button>
     <button class="btn primary next" id="nx" hidden>다음 →</button>
   </div>
@@ -261,23 +279,15 @@ h1{font-size:25px} .log h2,.chart h2{font-size:18px}
   <div class="draw" id="dr" hidden>
     <div class="pad"><canvas id="cv" aria-label="글자를 그리는 칸"></canvas><div class="ghost" id="ghost" hidden></div></div>
     <div class="type-err" id="dr-err" role="alert"></div>
-    <div class="draw-act" id="dr-act1">
-      <button class="btn" type="button" id="dr-clr">지우기</button>
-      <button class="btn primary" type="button" id="dr-chk">정답 확인</button>
-    </div>
-    <div class="draw-act" id="dr-act2" hidden>
-      <span class="type-help">내가 쓴 글자와 겹쳐 보고 직접 채점하세요</span>
-      <button class="btn" type="button" id="dr-no">틀렸어요</button>
-      <button class="btn primary" type="button" id="dr-ok">맞았어요</button>
-    </div>
   </div>
 
   <section class="log">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
       <h2 id="log-title">자주 틀린 가타카나</h2>
-      <button class="btn" id="clr" style="font-size:12px;padding:4px 10px">기록 지우기</button>
+      <button class="btn" id="clr" style="font-size:12px;padding:4px 10px;white-space:nowrap;flex:none">기록 지우기</button>
     </div>
     <p class="sub">틀린 횟수 순 · 연속 2번 맞히면 틀린 글자 세트에서 빠져요 (기록은 남아요)</p>
+    <button class="btn primary prac" id="prac" type="button" hidden>이 글자들만 연습</button>
     <div id="log"></div>
   </section>
 </div>
@@ -395,6 +405,7 @@ const ROUNDS=2;
 let modePick="mix",stylePick="mix",style="card";
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 let mode="see",set="all",deck=[],idx=0,cur,opts,answered=false,sc=0,st=0,wrong=[];
+const oftenPool=()=>K.filter(k=>rec[k[0]]&&rec[k[0]].w>0);
 const wrongPool=()=>K.filter(k=>rec[k[0]]&&rec[k[0]].w>0&&rec[k[0]].streak<2);
 
 const PKEY="kq_prefs_v1";
@@ -460,6 +471,8 @@ function shuf(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.fl
 function renderLog(){
   const list=K.filter(k=>rec[k[0]]&&rec[k[0]].w>0).sort((a,b)=>rec[b[0]].w-rec[a[0]].w);
   $("setw").textContent="틀린 글자 "+wrongPool().length;
+  const op=oftenPool().length;$("prac").hidden=!op;
+  $("prac").textContent=set==="often"?"✓ 이 글자들 연습 중 · "+op+"자":"이 글자들만 연습하기 · "+op+"자";$("prac").classList.toggle("primary",set!=="often");
   if(!list.length){$("log").innerHTML='<div class="empty">'+dogSvg(otherDog(prefs.dog),"sleep")+'<span>아직 틀린 글자가 없어요. 문제를 풀면 여기에 쌓여요.</span></div>';return;}
   const max=rec[list[0][0]].w;
   $("log").innerHTML=list.map(k=>{const r=rec[k[0]];
@@ -473,7 +486,7 @@ function stats(){
 }
 
 function reset(){
-  const pool=set==="all"?K:set==="conf"?CONF:wrongPool();
+  const pool=set==="all"?K:set==="conf"?CONF:set==="often"?oftenPool():wrongPool();
   deck=[];for(let i=0;i<ROUNDS;i++)deck.push(...pool);
   deck=shuf(deck);
   for(let i=1;i<deck.length;i++){
@@ -485,7 +498,7 @@ function reset(){
   idx=0;sc=0;st=0;wrong=[];
   $("len").textContent=deck.length;renderLog();stats();
   if(!deck.length){
-    $("tp").hidden=true;$("dr").hidden=true;
+    $("tp").hidden=true;$("dr").hidden=true;$("dr-act1").hidden=true;$("dr-act2").hidden=true;$("q").classList.remove("compact");
     setBuddy("sleep");
     $("q").innerHTML='<span class="fin-dog">'+dogSvg(prefs.dog,"sleep")+'</span><div style="font-size:16px;font-weight:500">틀린 글자가 없어요</div><div class="hint">전체나 헷갈리는 글자 세트를 먼저 풀어보세요</div>';
     $("g").innerHTML="";$("fb").textContent="";$("nx").hidden=true;return;
@@ -511,10 +524,12 @@ function show(){
   }
   const g=$("g");g.innerHTML="";
   g.hidden=style!=="card";$("tp").hidden=style!=="type";$("dr").hidden=style!=="draw";
+  $("q").classList.toggle("compact",style==="draw");
+  if(style!=="draw"){$("dr-act1").hidden=true;$("dr-act2").hidden=true;}
   if(style==="draw"){
     setupCanvas();revealed=false;
     $("ghost").hidden=true;$("dr-act1").hidden=false;$("dr-act2").hidden=true;$("dr-err").textContent="";
-    $("fb").className="fb";$("fb").textContent="";
+    $("fb").className="fb";$("fb").textContent="아래 칸에 써보세요";
     $("nx").hidden=true;
     return;
   }
@@ -568,7 +583,7 @@ $("cv").addEventListener("pointerdown",e=>{
   if(revealed||!ctx)return;e.preventDefault();
   drawing=true;$("cv").setPointerCapture(e.pointerId);last=pt(e);
   ctx.beginPath();ctx.arc(last.x,last.y,ctx.lineWidth/2,0,Math.PI*2);ctx.fill();
-  drawn=true;$("dr-err").textContent="";
+  drawn=true;$("dr-err").textContent="";if(!revealed&&$("fb").textContent==="글자를 먼저 그려주세요")$("fb").textContent="아래 칸에 써보세요";
 });
 $("cv").addEventListener("pointermove",e=>{
   if(!drawing)return;const p=pt(e);
@@ -577,8 +592,9 @@ $("cv").addEventListener("pointermove",e=>{
 ["pointerup","pointercancel","pointerleave"].forEach(t=>$("cv").addEventListener(t,()=>{drawing=false;}));
 $("dr-clr").onclick=()=>{if(!revealed)setupCanvas();};
 $("dr-chk").onclick=()=>{
-  if(!drawn){$("dr-err").textContent="글자를 먼저 그려주세요";return;}
+  if(!drawn){$("fb").textContent="글자를 먼저 그려주세요";return;}
   revealed=true;$("ghost").hidden=false;animStrokes($("ghost"),cur[0]);
+  $("fb").textContent="겹쳐 보고 직접 채점하세요";
   $("dr-act1").hidden=true;$("dr-act2").hidden=false;
 };
 $("dr-ok").onclick=()=>{if(answered)return;$("dr-act2").hidden=true;grade(true,"");};
@@ -620,9 +636,10 @@ function finish(){
     '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px"><button class="btn" id="again">새 구성으로 다시</button>'+(wp?'<button class="btn" id="gow">틀린 글자 '+wp+'개 풀기</button>':'')+'</div>';
   $("again").onclick=reset;
   if(wp)$("gow").onclick=()=>pickSet("wrong");
-  $("g").innerHTML="";$("tp").hidden=true;$("dr").hidden=true;$("fb").textContent="";$("nx").hidden=true;
+  $("g").innerHTML="";$("tp").hidden=true;$("dr").hidden=true;$("dr-act1").hidden=true;$("dr-act2").hidden=true;$("q").classList.remove("compact");$("fb").textContent="";$("nx").hidden=true;
 }
 
+$("prac").onclick=()=>{pickSet("often");window.scrollTo({top:0,behavior:reduceMo?"auto":"smooth"});};
 function pickSet(s){set=s;document.querySelectorAll("[data-set]").forEach(x=>x.classList.toggle("on",x.dataset.set===s));reset();}
 document.querySelectorAll("[data-set]").forEach(x=>x.onclick=()=>pickSet(x.dataset.set));
 $("nx").onclick=()=>{clearTimeout(autoNext);idx++;show();};
