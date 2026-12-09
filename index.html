@@ -11,27 +11,27 @@
 <style>
 /* layout: single study column, question card on top, answer cards below, mistake log underneath */
 :root{
-  --bg:#fff6ee; --card:#ffffff; --ink:#3d2e29; --muted:#7c6a62; --faint:#a08f86; --line:#f1dfd3;
-  --accent:#c2557c; --accent-bg:#fde3ec;
-  --ok:#2f7a52; --ok-bg:#e3f5e9; --ok-line:#a6dbbb;
-  --no:#c0483c; --no-bg:#ffe8e4; --no-line:#f3b5ac;
-  --warn:#9a6411; --warn-bg:#fff0d4; --paw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23e9b48f' fill-opacity='.16'%3E%3Cg transform='translate(22 26) rotate(-18)'%3E%3Cellipse cx='0' cy='6' rx='7' ry='6'/%3E%3Ccircle cx='-7' cy='-3' r='3'/%3E%3Ccircle cx='-2.5' cy='-7' r='3'/%3E%3Ccircle cx='2.5' cy='-7' r='3'/%3E%3Ccircle cx='7' cy='-3' r='3'/%3E%3C/g%3E%3Cg transform='translate(84 86) rotate(16)'%3E%3Cellipse cx='0' cy='6' rx='7' ry='6'/%3E%3Ccircle cx='-7' cy='-3' r='3'/%3E%3Ccircle cx='-2.5' cy='-7' r='3'/%3E%3Ccircle cx='2.5' cy='-7' r='3'/%3E%3Ccircle cx='7' cy='-3' r='3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --bg:#f4ebde; --card:#fffaf2; --ink:#3e3228; --muted:#7a6857; --faint:#a39180; --line:#e5d6c2;
+  --accent:#8f5330; --accent-bg:#efdcc6;
+  --ok:#3b7650; --ok-bg:#e3efd9; --ok-line:#b3d2a3;
+  --no:#ad4636; --no-bg:#f8e0d6; --no-line:#e8b3a3;
+  --warn:#85600f; --warn-bg:#f5e5c0; --paw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23c39a73' fill-opacity='.15'%3E%3Cg transform='translate(22 26) rotate(-18)'%3E%3Cellipse cx='0' cy='6' rx='7' ry='6'/%3E%3Ccircle cx='-7' cy='-3' r='3'/%3E%3Ccircle cx='-2.5' cy='-7' r='3'/%3E%3Ccircle cx='2.5' cy='-7' r='3'/%3E%3Ccircle cx='7' cy='-3' r='3'/%3E%3C/g%3E%3Cg transform='translate(84 86) rotate(16)'%3E%3Cellipse cx='0' cy='6' rx='7' ry='6'/%3E%3Ccircle cx='-7' cy='-3' r='3'/%3E%3Ccircle cx='-2.5' cy='-7' r='3'/%3E%3Ccircle cx='2.5' cy='-7' r='3'/%3E%3Ccircle cx='7' cy='-3' r='3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
   --jp:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
   --ui:"Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;
   --cute:"Jua","Noto Sans KR",sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#1d1816; --card:#27201d; --ink:#eadfd8; --muted:#ae9d93; --faint:#82746b; --line:#3b312c;
-  --accent:#f2a2bf; --accent-bg:#3d2631;
-  --ok:#9bcfae; --ok-bg:#1f2c25; --ok-line:#365542;
-  --no:#eba69c; --no-bg:#33221f; --no-line:#5c3a35;
-  --warn:#e0be82; --warn-bg:#30281c; --paw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23f0c3a8' fill-opacity='.05'%3E%3Cg transform='translate(22 26) rotate(-18)'%3E%3Cellipse cx='0' cy='6' rx='7' ry='6'/%3E%3Ccircle cx='-7' cy='-3' r='3'/%3E%3Ccircle cx='-2.5' cy='-7' r='3'/%3E%3Ccircle cx='2.5' cy='-7' r='3'/%3E%3Ccircle cx='7' cy='-3' r='3'/%3E%3C/g%3E%3Cg transform='translate(84 86) rotate(16)'%3E%3Cellipse cx='0' cy='6' rx='7' ry='6'/%3E%3Ccircle cx='-7' cy='-3' r='3'/%3E%3Ccircle cx='-2.5' cy='-7' r='3'/%3E%3Ccircle cx='2.5' cy='-7' r='3'/%3E%3Ccircle cx='7' cy='-3' r='3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); color-scheme:dark}}
+  --bg:#1f1a16; --card:#2a231e; --ink:#efe4d6; --muted:#b5a490; --faint:#857563; --line:#3e342b;
+  --accent:#e2b386; --accent-bg:#3f3127;
+  --ok:#a9d19f; --ok-bg:#232f20; --ok-line:#3b5236;
+  --no:#eea899; --no-bg:#3a2521; --no-line:#5e3b33;
+  --warn:#e6c27f; --warn-bg:#362b1a; --paw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23e2b386' fill-opacity='.05'%3E%3Cg transform='translate(22 26) rotate(-18)'%3E%3Cellipse cx='0' cy='6' rx='7' ry='6'/%3E%3Ccircle cx='-7' cy='-3' r='3'/%3E%3Ccircle cx='-2.5' cy='-7' r='3'/%3E%3Ccircle cx='2.5' cy='-7' r='3'/%3E%3Ccircle cx='7' cy='-3' r='3'/%3E%3C/g%3E%3Cg transform='translate(84 86) rotate(16)'%3E%3Cellipse cx='0' cy='6' rx='7' ry='6'/%3E%3Ccircle cx='-7' cy='-3' r='3'/%3E%3Ccircle cx='-2.5' cy='-7' r='3'/%3E%3Ccircle cx='2.5' cy='-7' r='3'/%3E%3Ccircle cx='7' cy='-3' r='3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#1d1816; --card:#27201d; --ink:#eadfd8; --muted:#ae9d93; --faint:#82746b; --line:#3b312c;
-  --accent:#f2a2bf; --accent-bg:#3d2631;
-  --ok:#9bcfae; --ok-bg:#1f2c25; --ok-line:#365542;
-  --no:#eba69c; --no-bg:#33221f; --no-line:#5c3a35;
-  --warn:#e0be82; --warn-bg:#30281c; --paw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23f0c3a8' fill-opacity='.05'%3E%3Cg transform='translate(22 26) rotate(-18)'%3E%3Cellipse cx='0' cy='6' rx='7' ry='6'/%3E%3Ccircle cx='-7' cy='-3' r='3'/%3E%3Ccircle cx='-2.5' cy='-7' r='3'/%3E%3Ccircle cx='2.5' cy='-7' r='3'/%3E%3Ccircle cx='7' cy='-3' r='3'/%3E%3C/g%3E%3Cg transform='translate(84 86) rotate(16)'%3E%3Cellipse cx='0' cy='6' rx='7' ry='6'/%3E%3Ccircle cx='-7' cy='-3' r='3'/%3E%3Ccircle cx='-2.5' cy='-7' r='3'/%3E%3Ccircle cx='2.5' cy='-7' r='3'/%3E%3Ccircle cx='7' cy='-3' r='3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); color-scheme:dark}
+  --bg:#1f1a16; --card:#2a231e; --ink:#efe4d6; --muted:#b5a490; --faint:#857563; --line:#3e342b;
+  --accent:#e2b386; --accent-bg:#3f3127;
+  --ok:#a9d19f; --ok-bg:#232f20; --ok-line:#3b5236;
+  --no:#eea899; --no-bg:#3a2521; --no-line:#5e3b33;
+  --warn:#e6c27f; --warn-bg:#362b1a; --paw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23e2b386' fill-opacity='.05'%3E%3Cg transform='translate(22 26) rotate(-18)'%3E%3Cellipse cx='0' cy='6' rx='7' ry='6'/%3E%3Ccircle cx='-7' cy='-3' r='3'/%3E%3Ccircle cx='-2.5' cy='-7' r='3'/%3E%3Ccircle cx='2.5' cy='-7' r='3'/%3E%3Ccircle cx='7' cy='-3' r='3'/%3E%3C/g%3E%3Cg transform='translate(84 86) rotate(16)'%3E%3Cellipse cx='0' cy='6' rx='7' ry='6'/%3E%3Ccircle cx='-7' cy='-3' r='3'/%3E%3Ccircle cx='-2.5' cy='-7' r='3'/%3E%3Ccircle cx='2.5' cy='-7' r='3'/%3E%3Ccircle cx='7' cy='-3' r='3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg) var(--paw);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.5;padding:24px 16px 48px}
 .wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
@@ -381,8 +381,8 @@ let dogN=0;
 function dogSvg(kind,mood){
   const P=DOGS[kind]||DOGS.pom,D="#3b2a25";let g="";
   {
-    g+='<g stroke="'+P.line+'" stroke-width="3" stroke-linejoin="round"><path d="M24 40L30 8L50 28Z" fill="'+P.ear+'"/><path d="M76 40L70 8L50 28Z" fill="'+P.ear+'"/></g>'+
-       '<path d="M30.5 28L32.5 13L42.5 24Z" fill="'+P.inn+'"/><path d="M69.5 28L67.5 13L57.5 24Z" fill="'+P.inn+'"/>';
+    g+='<g stroke="'+P.line+'" stroke-width="3" stroke-linejoin="round"><path d="M24 40L28.6 14Q30 7.5 35 11.5L50 28Z" fill="'+P.ear+'"/><path d="M76 40L71.4 14Q70 7.5 65 11.5L50 28Z" fill="'+P.ear+'"/></g>'+
+       '<path d="M30.5 28L32.3 17Q33.2 13.5 36.2 16L42.5 24Z" fill="'+P.inn+'"/><path d="M69.5 28L67.7 17Q66.8 13.5 63.8 16L57.5 24Z" fill="'+P.inn+'"/>';
   }
   if(kind==="shiba"){
     const cid="shc"+(++dogN);
