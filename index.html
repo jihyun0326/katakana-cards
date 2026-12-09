@@ -207,13 +207,15 @@ h1{font-size:25px} .log h2,.chart h2{font-size:18px}
 .foot .draw-act{flex:none;flex-wrap:nowrap;gap:6px}
 .foot .draw-act[hidden]{display:none}
 .foot .draw-act .btn{height:40px;padding:0 14px}
-.q.compact{min-height:0;padding:44px 16px 14px;gap:2px}
+/* question card: one fixed height for every question type so nothing below jumps */
+.q.quiz{min-height:0;height:168px;padding:34px 16px 12px;gap:6px}
+.q.quiz .hint{line-height:20px}
+.q.quiz .big{font-size:80px;line-height:1;height:84px;display:flex;align-items:center}
 .prac{height:40px;padding:0 18px;margin:2px 0 6px}
 .prac:not(.primary){border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
 .done{white-space:nowrap}
-.q.compact .big{font-size:52px!important}
 .pad{width:min(100%,300px)}
-@supports (height:100svh){.pad{width:min(100%,300px,max(210px,calc(100svh - 470px)))}}
+@supports (height:100svh){.pad{width:min(100%,300px,max(210px,calc(100svh - 500px)))}}
 @media (max-width:440px){#h-ko{display:none}.mascot svg+svg{display:none}}
 @media (prefers-reduced-motion:reduce){.bar div,.toast,.card{transition:none}.hop,.shake{animation:none}}
 </style>
@@ -498,7 +500,7 @@ function reset(){
   idx=0;sc=0;st=0;wrong=[];
   $("len").textContent=deck.length;renderLog();stats();
   if(!deck.length){
-    $("tp").hidden=true;$("dr").hidden=true;$("dr-act1").hidden=true;$("dr-act2").hidden=true;$("q").classList.remove("compact");
+    $("tp").hidden=true;$("dr").hidden=true;$("dr-act1").hidden=true;$("dr-act2").hidden=true;$("q").classList.remove("quiz");
     setBuddy("sleep");
     $("q").innerHTML='<span class="fin-dog">'+dogSvg(prefs.dog,"sleep")+'</span><div style="font-size:16px;font-weight:500">틀린 글자가 없어요</div><div class="hint">전체나 헷갈리는 글자 세트를 먼저 풀어보세요</div>';
     $("g").innerHTML="";$("fb").textContent="";$("nx").hidden=true;return;
@@ -524,7 +526,7 @@ function show(){
   }
   const g=$("g");g.innerHTML="";
   g.hidden=style!=="card";$("tp").hidden=style!=="type";$("dr").hidden=style!=="draw";
-  $("q").classList.toggle("compact",style==="draw");
+  $("q").classList.add("quiz");
   if(style!=="draw"){$("dr-act1").hidden=true;$("dr-act2").hidden=true;}
   if(style==="draw"){
     setupCanvas();revealed=false;
@@ -636,7 +638,7 @@ function finish(){
     '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px"><button class="btn" id="again">새 구성으로 다시</button>'+(wp?'<button class="btn" id="gow">틀린 글자 '+wp+'개 풀기</button>':'')+'</div>';
   $("again").onclick=reset;
   if(wp)$("gow").onclick=()=>pickSet("wrong");
-  $("g").innerHTML="";$("tp").hidden=true;$("dr").hidden=true;$("dr-act1").hidden=true;$("dr-act2").hidden=true;$("q").classList.remove("compact");$("fb").textContent="";$("nx").hidden=true;
+  $("g").innerHTML="";$("tp").hidden=true;$("dr").hidden=true;$("dr-act1").hidden=true;$("dr-act2").hidden=true;$("q").classList.remove("quiz");$("fb").textContent="";$("nx").hidden=true;
 }
 
 $("prac").onclick=()=>{pickSet("often");window.scrollTo({top:0,behavior:reduceMo?"auto":"smooth"});};
