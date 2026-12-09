@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>가타카나 카드</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Zen+Kaku+Gothic+New:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 /* layout: single study column, question card on top, answer cards below, mistake log underneath */
 :root{
@@ -188,7 +185,28 @@ h1{font-size:25px} .log h2,.chart h2{font-size:18px}
 .icon-btn.sm svg{width:15px;height:15px}
 .sheet-head .icon-btn.sm{padding:0}
 .icon-btn:hover{border-color:var(--faint)}
-.pickers{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.pickers{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start}
+.scr-wrap{position:relative}
+.log-btn{position:relative;padding:0}
+.log-btn .badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:var(--no);color:var(--card);font-size:11px;font-weight:700;line-height:18px;text-align:center}
+.log-btn .badge[hidden]{display:none}
+.sheet.log{gap:10px}
+.sheet.log .sub{margin:-6px 0 0}
+.sheet.log .prac{align-self:stretch;margin:0}
+.log-foot{display:flex;justify-content:flex-end}
+.scr-btn{gap:4px;padding:0 10px 0 14px;font-weight:600}
+.scr-mk{display:none;font-family:var(--jp);font-size:17px}
+@media (max-width:440px){.scr-btn #scr-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.scr-mk{display:inline}}
+.scr-btn .chev{width:15px;height:15px;color:var(--muted);transition:transform .15s}
+.scr-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.scr-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:12;min-width:168px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 10px 28px rgba(40,24,10,.18);display:flex;flex-direction:column;gap:2px}
+.scr-menu[hidden]{display:none}
+.scr-menu button{display:flex;align-items:center;gap:10px;height:42px;padding:0 10px;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;border-radius:10px;cursor:pointer;text-align:left}
+.scr-menu button:hover,.scr-menu button:focus-visible{background:var(--accent-bg);outline:none}
+.scr-menu button[aria-checked="true"]{color:var(--accent);font-weight:700}
+.scr-menu button[aria-checked="true"]::after{content:"✓";margin-left:auto}
+.scr-menu .mk{display:inline-flex;align-items:baseline;justify-content:center;width:28px;font-family:var(--jp);font-size:18px}
+.scr-menu .mk small{font-size:13px;margin-left:1px;color:var(--muted)}
 .progress{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:-6px}
 .modal-back{position:fixed;inset:0;background:rgba(24,16,10,.45);display:grid;place-items:center;padding:16px;z-index:15}
 .modal-back[hidden]{display:none}
@@ -219,7 +237,7 @@ h1{font-size:25px} .log h2,.chart h2{font-size:18px}
 .done{white-space:nowrap}
 .pad{width:min(100%,300px)}
 @supports (height:100svh){.pad{width:min(100%,300px,max(210px,calc(100svh - 526px)))}}
-@media (max-width:440px){#h-ko{display:none}.mascot svg+svg{display:none}}
+@media (max-width:440px){.scr-btn{padding:0 6px 0 10px}.top-act{gap:5px}h1{font-size:22px;white-space:nowrap}.mascot svg{width:34px;height:34px}.top-act .icon-btn{height:36px;min-width:36px}.brand{gap:4px}#h-ko{display:none}.mascot svg+svg{display:none}#chart-btn span{display:none}#chart-btn{padding:0}}
 @media (prefers-reduced-motion:reduce){.bar div,.toast,.card{transition:none}.hop,.shake{animation:none}}
 </style>
 </head>
@@ -231,18 +249,23 @@ h1{font-size:25px} .log h2,.chart h2{font-size:18px}
       <span class="mascot" id="mascot" aria-hidden="true"></span><h1><span id="h-jp" style="font-family:inherit;font-size:inherit;color:inherit;margin:0">カタカナ</span><span id="h-ko">가타카나 카드</span></h1>
     </div>
     <div class="top-act">
-      <button class="icon-btn" id="chart-btn" type="button" aria-haspopup="dialog" title="50음도 표 · 획순"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>50음도</span></button>
+      <button class="icon-btn" id="chart-btn" type="button" aria-haspopup="dialog" aria-label="50음도" title="50음도 표 · 획순"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>50음도</span></button>
+      <button class="icon-btn log-btn" id="log-btn" type="button" aria-haspopup="dialog" aria-label="자주 틀린 글자" title="자주 틀린 글자"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M10 7l4 4M14 7l-4 4"/></svg><span class="badge" id="log-n" hidden>0</span></button>
+      <div class="scr-wrap">
+        <button class="icon-btn scr-btn" id="scr-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="scr-menu" title="글자 종류"><span id="scr-lbl">가타카나</span><span class="scr-mk" id="scr-mk" aria-hidden="true">ア</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="scr-menu" id="scr-menu" role="menu" aria-label="글자 종류" hidden>
+          <button type="button" role="menuitemradio" data-scr="kata"><span class="mk">ア</span>가타카나</button>
+          <button type="button" role="menuitemradio" data-scr="hira"><span class="mk">あ</span>히라가나</button>
+          <button type="button" role="menuitemradio" data-scr="mix"><span class="mk">ア<small>あ</small></span>섞어서</button>
+        </div>
+      </div>
       <button class="icon-btn" id="set-btn" type="button" aria-haspopup="dialog" aria-label="설정" title="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     </div>
   </header>
 
   <div class="pickers">
-    <div class="seg" role="group" aria-label="글자 종류">
-      <button id="s-kata" class="on">가타카나</button>
-      <button id="s-hira">히라가나</button>
-    </div>
     <div class="seg" role="group" aria-label="문제 세트">
-      <button data-set="all" class="on">전체 46자</button>
+      <button data-set="all" class="on" id="seta">전체 46자</button>
       <button data-set="conf" id="setc">헷갈리는 글자 17자</button>
       <button data-set="wrong" id="setw">틀린 글자 0</button>
     </div>
@@ -286,15 +309,6 @@ h1{font-size:25px} .log h2,.chart h2{font-size:18px}
     <div class="type-err" id="dr-err" role="alert"></div>
   </div>
 
-  <section class="log">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-      <h2 id="log-title">자주 틀린 가타카나</h2>
-      <button class="btn" id="clr" style="font-size:12px;padding:4px 10px;white-space:nowrap;flex:none">기록 지우기</button>
-    </div>
-    <p class="sub">틀린 횟수 순 · 연속 2번 맞히면 틀린 글자 세트에서 빠져요 (기록은 남아요)</p>
-    <button class="btn primary prac" id="prac" type="button" hidden>이 글자들만 연습</button>
-    <div id="log"></div>
-  </section>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modal-back" id="chart" hidden>
@@ -302,6 +316,15 @@ h1{font-size:25px} .log h2,.chart h2{font-size:18px}
     <div class="sheet-head"><h2 id="chart-title">가타카나 전체 46자</h2><button class="icon-btn sm" type="button" id="chart-x" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="sheet-sub"><span class="legend"><span class="sw"></span>헷갈리는 글자</span><span class="tip">글자를 누르면 획순을 보여줘요</span></div>
     <div class="cgrid" id="cgrid"></div>
+  </section>
+</div>
+<div class="modal-back" id="logm" hidden>
+  <section class="sheet narrow log" role="dialog" aria-modal="true" aria-labelledby="log-title">
+    <div class="sheet-head"><h2 id="log-title">자주 틀린 가타카나</h2><button class="icon-btn sm" type="button" id="log-x" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="sub">틀린 횟수 순 · 연속 2번 맞히면 틀린 글자 세트에서 빠져요 (기록은 남아요)</p>
+    <button class="btn primary prac" id="prac" type="button" hidden>이 글자들만 연습</button>
+    <div id="log"></div>
+    <div class="log-foot"><button class="btn" id="clr" style="font-size:12px;padding:4px 10px;white-space:nowrap;flex:none">기록 지우기</button></div>
   </section>
 </div>
 <div class="modal-back" id="setm" hidden>
@@ -337,8 +360,11 @@ const HIRA=KATA.map(k=>[k[2],k[1],k[0]]);
 const HIRA_GROUPS=[["あ","お"],["い","り"],["き","さ","ち"],["ぬ","め"],["ね","れ","わ"],["は","ほ"],["る","ろ"]];
 const SCRIPTS={
   kata:{K:KATA,G:KATA_GROUPS,name:"가타카나",other:"히라가나",jp:"カタカナ",title:"가타카나 카드"},
-  hira:{K:HIRA,G:HIRA_GROUPS,name:"히라가나",other:"가타카나",jp:"ひらがな",title:"히라가나 카드"}
+  hira:{K:HIRA,G:HIRA_GROUPS,name:"히라가나",other:"가타카나",jp:"ひらがな",title:"히라가나 카드"},
+  mix:{K:KATA.concat(HIRA),G:KATA_GROUPS.concat(HIRA_GROUPS),name:"글자",label:"섞어서",jp:"かなカナ",title:"가타카나 · 히라가나 섞어서",chartK:KATA,mix:true}
 };
+const KSET=new Set(KATA.map(k=>k[0]));
+const scriptOf=c=>KSET.has(c)?SCRIPTS.kata:SCRIPTS.hira;
 let S=SCRIPTS.kata,K=S.K,GROUPS=S.G,byC={},CONF=[];
 function loadScript(id){
   S=SCRIPTS[id]||SCRIPTS.kata;K=S.K;GROUPS=S.G;
@@ -398,12 +424,13 @@ function buildOpts(c){
   const o=[c],add=k=>{if(k&&!o.includes(k)&&o.length<4)o.push(k);};
   const g=groupOf(c[0]);
   if(g)g.forEach(x=>add(byC[x]));
-  const sameRow=shuf(K.filter(k=>k!==c&&rowOf(k)===rowOf(c)));
-  const sameCol=shuf(K.filter(k=>k!==c&&colOf(c)&&colOf(k)===colOf(c)));
+  const P=scriptOf(c[0]).K;
+  const sameRow=shuf(P.filter(k=>k!==c&&rowOf(k)===rowOf(c)));
+  const sameCol=shuf(P.filter(k=>k!==c&&colOf(c)&&colOf(k)===colOf(c)));
   if(!o.some(k=>k!==c&&rowOf(k)===rowOf(c)))add(sameRow[0]);
   if(!o.some(k=>k!==c&&colOf(c)&&colOf(k)===colOf(c)))add(sameCol.find(k=>!o.includes(k)));
   shuf(sameRow.concat(sameCol)).forEach(add);
-  shuf(K).forEach(add);
+  shuf(P).forEach(add);
   return o;
 }
 const ROUNDS=2;
@@ -477,6 +504,7 @@ function renderLog(){
   const list=K.filter(k=>rec[k[0]]&&rec[k[0]].w>0).sort((a,b)=>rec[b[0]].w-rec[a[0]].w);
   $("setw").textContent="틀린 글자 "+wrongPool().length;
   const op=oftenPool().length;$("prac").hidden=!op;
+  $("log-n").hidden=!op;$("log-n").textContent=op>99?"99+":op;
   $("prac").textContent=set==="often"?"✓ 이 글자들 연습 중 · "+op+"자":"이 글자들만 연습하기 · "+op+"자";$("prac").classList.toggle("primary",set!=="often");
   if(!list.length){$("log").innerHTML='<div class="empty">'+dogSvg(otherDog(prefs.dog),"sleep")+'<span>아직 틀린 글자가 없어요. 문제를 풀면 여기에 쌓여요.</span></div>';return;}
   const max=rec[list[0][0]].w;
@@ -526,7 +554,7 @@ function show(){
   if(mode==="see"){
     $("q").innerHTML=tags+'<span class="hint">이 글자는 어떻게 읽을까요?</span><span class="big">'+cur[0]+'</span>';
   }else{
-    $("q").innerHTML=tags+'<span class="hint">'+(style==="draw"?"이 발음의 "+S.name+"를 아래 칸에 써보세요":"이 발음은 어떤 "+S.name+"일까요?")+'</span><span class="big" style="font-family:var(--ui);font-size:64px;letter-spacing:.02em">'+cur[1]+'</span>';
+    $("q").innerHTML=tags+'<span class="hint">'+(style==="draw"?"이 발음의 "+scriptOf(cur[0]).name+"를 아래 칸에 써보세요":"이 발음은 어떤 "+scriptOf(cur[0]).name+"일까요?")+'</span><span class="big" style="font-family:var(--ui);font-size:64px;letter-spacing:.02em">'+cur[1]+'</span>';
   }
   const g=$("g");g.innerHTML="";
   g.hidden=style!=="card";$("tp").hidden=style!=="type";$("dr").hidden=style!=="draw";
@@ -541,8 +569,8 @@ function show(){
   }
   if(style==="type"){
     const inp=$("ans");inp.value="";inp.className="";inp.readOnly=false;
-    inp.placeholder=mode==="see"?"shi 또는 "+K[11][2]:"shi";
-    $("ans-help").textContent=mode==="see"?"영어 발음이나 "+S.other+"로 쓰세요 (si·ti·tu·hu도 정답)":"들은 소리를 영어 발음, 히라가나, 가타카나 중 편한 걸로 쓰세요";
+    inp.placeholder=mode==="see"?"shi 또는 "+scriptOf(cur[0]).K[11][2]:"shi";
+    $("ans-help").textContent=mode==="see"?"영어 발음이나 "+scriptOf(cur[0]).other+"로 쓰세요 (si·ti·tu·hu도 정답)":"들은 소리를 영어 발음, 히라가나, 가타카나 중 편한 걸로 쓰세요";
     $("ans-err").textContent="";$("chk").hidden=false;
     inp.focus({preventScroll:true});
     $("fb").className="fb";$("fb").textContent="";
@@ -645,7 +673,7 @@ function finish(){
   $("g").innerHTML="";$("tp").hidden=true;$("dr").hidden=true;$("dr-act1").hidden=true;$("dr-act2").hidden=true;$("q").classList.remove("quiz");$("fb").textContent="";$("nx").hidden=true;
 }
 
-$("prac").onclick=()=>{pickSet("often");window.scrollTo({top:0,behavior:reduceMo?"auto":"smooth"});};
+$("prac").onclick=()=>{pickSet("often");mFrom=null;closeM("logm");window.scrollTo({top:0,behavior:reduceMo?"auto":"smooth"});};
 function pickSet(s){set=s;document.querySelectorAll("[data-set]").forEach(x=>x.classList.toggle("on",x.dataset.set===s));reset();}
 document.querySelectorAll("[data-set]").forEach(x=>x.onclick=()=>pickSet(x.dataset.set));
 $("nx").onclick=()=>{clearTimeout(autoNext);idx++;show();};
@@ -670,8 +698,9 @@ function renderChart(){
   const order=["","k","s","t","n","h","m","y","r","w"],cols="aiueo";
   let html="";
   const cell=k=>k?'<button type="button" class="cell'+(groupOf(k[0])?" conf":"")+'" data-so="'+k[0]+'" aria-label="'+k[0]+' '+k[1]+' 획순 보기"><span class="kk">'+k[0]+'</span><span class="rr">'+k[1]+' · '+k[2]+'</span></button>':'<div class="cell blank"></div>';
-  order.forEach(r=>{for(const v of cols)html+=cell(K.find(k=>k[1]!=="n"&&rowOf(k)===r&&colOf(k)===v));});
-  html+=cell(K.find(k=>k[1]==="n"))+cell()+cell()+cell()+cell();
+  const CK=S.chartK||K;
+  order.forEach(r=>{for(const v of cols)html+=cell(CK.find(k=>k[1]!=="n"&&rowOf(k)===r&&colOf(k)===v));});
+  html+=cell(CK.find(k=>k[1]==="n"))+cell()+cell()+cell()+cell();
   $("cgrid").innerHTML=html;
 }
 let mFrom=null;
@@ -681,10 +710,12 @@ $("chart-btn").onclick=()=>{if(!$("cgrid").innerHTML)renderChart();openM("chart"
 $("set-btn").onclick=()=>openM("setm");
 $("chart-x").onclick=()=>closeM("chart");
 $("set-x").onclick=()=>closeM("setm");
-["chart","setm"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target===$(id))closeM(id);}));
+$("log-btn").onclick=()=>openM("logm");
+$("log-x").onclick=()=>closeM("logm");
+["chart","setm","logm"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target===$(id))closeM(id);}));
 document.addEventListener("keydown",e=>{
   if(!$("so").hidden)return;
-  const id=["chart","setm"].find(i=>!$(i).hidden);if(!id)return;
+  const id=["chart","setm","logm"].find(i=>!$(i).hidden);if(!id)return;
   if(e.key==="Escape"){e.preventDefault();closeM(id);return;}
   if(e.key!=="Tab")return;
   const f=[...$(id).querySelectorAll("button")];const first=f[0],last=f[f.length-1];
@@ -693,11 +724,13 @@ document.addEventListener("keydown",e=>{
 },true);
 function setScript(id,first){
   prefs.script=SCRIPTS[id]?id:"kata";loadScript(prefs.script);
-  $("s-kata").classList.toggle("on",prefs.script==="kata");$("s-hira").classList.toggle("on",prefs.script==="hira");
+  $("scr-lbl").textContent=S.label||S.name;$("scr-mk").textContent={kata:"ア",hira:"あ",mix:"アあ"}[prefs.script];
+  document.querySelectorAll("#scr-menu [data-scr]").forEach(b=>b.setAttribute("aria-checked",b.dataset.scr===prefs.script));
+  $("seta").textContent="전체 "+K.length+"자";
   $("h-jp").textContent=S.jp;$("h-ko").textContent=S.title;document.title=S.title;
-  $("chart-title").textContent=S.name+" 전체 "+K.length+"자";
+  $("chart-title").textContent=S.mix?"가타카나 · 히라가나 46자":S.name+" 전체 "+K.length+"자";
   $("setc").textContent="헷갈리는 글자 "+CONF.length+"자";
-  $("log-title").textContent="자주 틀린 "+S.name;
+  $("log-title").textContent=S.mix?"자주 틀린 글자":"자주 틀린 "+S.name;
   $("cgrid").innerHTML="";if(!$("chart").hidden)renderChart();
   if(!first){applyPrefs();reset();}
 }
@@ -744,8 +777,35 @@ $("so").addEventListener("click",e=>{if(e.target===$("so"))closeSO();});
 document.addEventListener("keydown",e=>{if(!$("so").hidden){if(e.key==="Escape")closeSO();else if(e.key==="Tab"){const f=[$("so-re"),$("so-x")];if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[1].focus();}else if(!e.shiftKey&&document.activeElement===f[1]){e.preventDefault();f[0].focus();}}}});
 $("cgrid").addEventListener("click",e=>{const b=e.target.closest("[data-so]");if(b)openSO(b.dataset.so);});
 $("so-btn").onclick=()=>openSO(cur[0]);
-$("s-kata").onclick=()=>setScript("kata");
-$("s-hira").onclick=()=>setScript("hira");
+const scrMenu=$("scr-menu"),scrBtn=$("scr-btn");
+const scrItems=()=>[...scrMenu.querySelectorAll("button")];
+function scrOpen(on){
+  scrMenu.hidden=!on;scrBtn.setAttribute("aria-expanded",on);
+  if(on)(scrMenu.querySelector('[aria-checked="true"]')||scrItems()[0]).focus({preventScroll:true});
+}
+scrBtn.onclick=e=>{e.stopPropagation();scrOpen(scrMenu.hidden);};
+scrMenu.onclick=e=>{const b=e.target.closest("[data-scr]");if(!b)return;scrOpen(false);scrBtn.focus({preventScroll:true});if(b.dataset.scr!==prefs.script)setScript(b.dataset.scr);};
+scrMenu.onkeydown=e=>{
+  const it=scrItems(),i=it.indexOf(document.activeElement);
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();it[(i+(e.key==="ArrowDown"?1:it.length-1))%it.length].focus();}
+  else if(e.key==="Escape"||e.key==="Tab"){if(e.key==="Escape")e.preventDefault();scrOpen(false);if(e.key==="Escape")scrBtn.focus({preventScroll:true});}
+};
+/* phone keyboard: keep the question card and the answer box both in view */
+function keepQ(){
+  const vv=window.visualViewport,inp=$("ans");
+  if(!vv)return;vvMax=Math.max(vvMax,vv.height);
+  if(document.activeElement!==inp||$("tp").hidden||vv.height>vvMax-120)return;
+  const top=vv.offsetTop+8,bot=vv.offsetTop+vv.height-8;
+  const q=$("q").getBoundingClientRect(),t=$("tp").getBoundingClientRect();
+  let d=0;
+  if(q.top<top)d=q.top-top;
+  if(t.bottom-d>bot)d=t.bottom-bot;
+  if(Math.abs(d)>2)window.scrollBy(0,d);
+}
+let vvMax=window.visualViewport?visualViewport.height:0,kqT;const kq=()=>{clearTimeout(kqT);kqT=setTimeout(keepQ,120);};
+if(window.visualViewport)visualViewport.addEventListener("resize",kq);
+$("ans").addEventListener("focus",()=>{kq();setTimeout(keepQ,450);});
+document.addEventListener("click",e=>{if(!scrMenu.hidden&&!e.target.closest(".scr-wrap"))scrOpen(false);});
 setScript(prefs.script,true);
 applyPrefs();
 setMode(["mix","see","hear"].includes(prefs.mode)?prefs.mode:"mix");
