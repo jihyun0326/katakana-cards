@@ -520,7 +520,7 @@ function stats(){
 
 function reset(){
   const pool=set==="all"?K:set==="conf"?CONF:set==="often"?oftenPool():wrongPool();
-  deck=[];for(let i=0;i<ROUNDS;i++)deck.push(...pool);
+  deck=[];for(let i=0;i<(S.mix?1:ROUNDS);i++)deck.push(...pool);
   deck=shuf(deck);
   for(let i=1;i<deck.length;i++){
     if(deck[i]!==deck[i-1])continue;
