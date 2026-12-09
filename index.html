@@ -177,65 +177,70 @@ h1{font-size:25px} .log h2,.chart h2{font-size:18px}
 .empty{display:flex;align-items:center;gap:10px}
 .empty svg{width:56px;height:56px;flex:none}
 .dogpick{display:inline-flex;gap:4px;align-items:center}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:nowrap}
+.brand{display:flex;align-items:center;gap:6px;min-width:0}
+.top-act{display:flex;gap:6px;align-items:center;flex:none}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer;font:inherit;font-size:13px;font-weight:500;box-shadow:0 2px 0 var(--line)}
+#set-btn{padding:0}
+.icon-btn svg{width:19px;height:19px;flex:none}
+.icon-btn.sm{height:32px;min-width:32px;padding:0 10px;font-size:12px;color:var(--muted);box-shadow:none}
+.icon-btn.sm svg{width:15px;height:15px}
+.sheet-head .icon-btn.sm{padding:0}
+.icon-btn:hover{border-color:var(--faint)}
+.pickers{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.progress{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:-6px}
+.modal-back{position:fixed;inset:0;background:rgba(24,16,10,.45);display:grid;place-items:center;padding:16px;z-index:15}
+.modal-back[hidden]{display:none}
+.sheet{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:18px;width:min(100%,520px);max-height:calc(100vh - 32px);overflow:auto;display:flex;flex-direction:column;gap:14px;box-sizing:border-box}
+.sheet.narrow{width:min(100%,380px)}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sheet-head h2{margin:0;font-size:20px}
+.sheet-sub{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:-6px}
+.sheet-sub .tip{margin:0}
+.opt{display:flex;flex-direction:column;gap:6px}
+.opt-l{font-size:13px;color:var(--muted)}
+.opt .seg{align-self:flex-start}
+.seg button{display:inline-flex;align-items:center;gap:4px}
+.mini-dog svg{width:22px;height:22px;display:block}
+.sheet .sync{margin:2px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+@media (max-width:440px){#h-ko{display:none}.mascot svg+svg{display:none}}
 @media (prefers-reduced-motion:reduce){.bar div,.toast,.card{transition:none}.hop,.shake{animation:none}}
 </style>
 </head>
 <body>
 
 <div class="wrap">
-  <header>
-    <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+  <header class="top">
+    <div class="brand">
       <span class="mascot" id="mascot" aria-hidden="true"></span><h1><span id="h-jp" style="font-family:inherit;font-size:inherit;color:inherit;margin:0">カタカナ</span><span id="h-ko">가타카나 카드</span></h1>
-      <div class="seg" role="group" aria-label="글자 종류">
-        <button id="s-kata" class="on">가타카나</button>
-        <button id="s-hira">히라가나</button>
-      </div>
     </div>
-    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-      <span class="sync" id="sync">기록을 불러오는 중…</span>
-      <button class="btn mini" id="chart-btn" aria-expanded="false" aria-controls="chart">전체 보기</button>
-      <button class="btn mini" id="dogb" aria-label="강아지 친구 바꾸기">강아지: 포메</button>
-      <button class="btn mini" id="th" aria-label="화면 테마">테마: 자동</button>
-      <button class="btn mini" id="snd" aria-label="소리">소리 켬</button>
+    <div class="top-act">
+      <button class="icon-btn" id="chart-btn" type="button" aria-haspopup="dialog" title="50음도 표 · 획순"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>50음도</span></button>
+      <button class="icon-btn" id="set-btn" type="button" aria-haspopup="dialog" aria-label="설정" title="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     </div>
   </header>
 
-  <section class="chart" id="chart" hidden>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-      <h2 id="chart-title">가타카나 전체 46자</h2>
-      <span class="legend"><span class="sw"></span>헷갈리는 글자</span>
+  <div class="pickers">
+    <div class="seg" role="group" aria-label="글자 종류">
+      <button id="s-kata" class="on">가타카나</button>
+      <button id="s-hira">히라가나</button>
     </div>
-    <p class="tip">글자를 누르면 쓰는 순서(획순)를 보여줘요</p>
-    <div class="cgrid" id="cgrid"></div>
-  </section>
-
-  <div class="controls">
-    <div class="seg" role="group" aria-label="문제 방식">
-      <button id="m-mix" class="on">섞어서</button>
-      <button id="m-see">글자 보고</button>
-      <button id="m-hear">발음 보고</button>
-    </div>
-    <div class="stats">
-      <span>문제 <b id="no">1</b> / <span id="len">46</span></span>
-      <span>정답 <b id="sc">0</b></span>
-      <span>연속 <b id="st">0</b></span>
-      <button class="btn" id="rs">초기화</button>
-    </div>
-  </div>
-
-  <div class="controls">
     <div class="seg" role="group" aria-label="문제 세트">
       <button data-set="all" class="on">전체 46자</button>
       <button data-set="conf" id="setc">헷갈리는 글자 17자</button>
       <button data-set="wrong" id="setw">틀린 글자 0</button>
     </div>
-    <div class="seg" role="group" aria-label="답하는 방식">
-      <button id="a-mix" class="on">섞어서</button>
-      <button id="a-card">카드 고르기</button>
-      <button id="a-type">직접 쓰기</button>
-    </div>
   </div>
 
+  <div class="progress">
+    <div class="stats">
+      <span>문제 <b id="no">1</b> / <span id="len">46</span></span>
+      <span>정답 <b id="sc">0</b></span>
+      <span>연속 <b id="st">0</b></span>
+    </div>
+    <button class="icon-btn sm" id="rs" type="button" title="이 세트를 처음부터 다시"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>처음부터</span></button>
+  </div>
   <div class="bar"><div id="bar"></div></div>
   <div class="q" id="q"><span class="hint">카드를 준비하는 중…</span></div>
   <div class="foot">
@@ -277,6 +282,29 @@ h1{font-size:25px} .log h2,.chart h2{font-size:18px}
   </section>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-back" id="chart" hidden>
+  <section class="sheet chart" role="dialog" aria-modal="true" aria-labelledby="chart-title">
+    <div class="sheet-head"><h2 id="chart-title">가타카나 전체 46자</h2><button class="icon-btn sm" type="button" id="chart-x" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-sub"><span class="legend"><span class="sw"></span>헷갈리는 글자</span><span class="tip">글자를 누르면 획순을 보여줘요</span></div>
+    <div class="cgrid" id="cgrid"></div>
+  </section>
+</div>
+<div class="modal-back" id="setm" hidden>
+  <section class="sheet narrow" role="dialog" aria-modal="true" aria-labelledby="set-title">
+    <div class="sheet-head"><h2 id="set-title">설정</h2><button class="icon-btn sm" type="button" id="set-x" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="opt"><span class="opt-l">문제 방식</span><div class="seg" role="group" aria-label="문제 방식">
+      <button id="m-mix" class="on">섞어서</button><button id="m-see">글자 보고</button><button id="m-hear">발음 보고</button></div></div>
+    <div class="opt"><span class="opt-l">답하는 방식</span><div class="seg" role="group" aria-label="답하는 방식">
+      <button id="a-mix" class="on">섞어서</button><button id="a-card">카드 고르기</button><button id="a-type">직접 쓰기</button></div></div>
+    <div class="opt"><span class="opt-l">강아지 친구</span><div class="seg" role="group" aria-label="강아지 친구">
+      <button id="d-pom">포메</button><button id="d-shiba">시바</button></div></div>
+    <div class="opt"><span class="opt-l">화면</span><div class="seg" role="group" aria-label="화면 테마">
+      <button id="t-auto">자동</button><button id="t-light">라이트</button><button id="t-dark">다크</button></div></div>
+    <div class="opt"><span class="opt-l">소리</span><div class="seg" role="group" aria-label="소리">
+      <button id="v-on">켬</button><button id="v-off">끔</button></div></div>
+    <p class="sync" id="sync">기록을 불러오는 중…</p>
+  </section>
+</div>
 <div class="so-back" id="so" hidden>
   <div class="so-box" role="dialog" aria-modal="true" aria-labelledby="so-t">
     <div class="so-head"><h2 id="so-t"></h2><span id="so-n"></span></div>
@@ -370,7 +398,7 @@ let mode="see",set="all",deck=[],idx=0,cur,opts,answered=false,sc=0,st=0,wrong=[
 const wrongPool=()=>K.filter(k=>rec[k[0]]&&rec[k[0]].w>0&&rec[k[0]].streak<2);
 
 const PKEY="kq_prefs_v1";
-let prefs={theme:"auto",sound:true,script:"kata",dog:"pom"};
+let prefs={theme:"auto",sound:true,script:"kata",dog:"pom",mode:"mix",style:"mix"};
 try{Object.assign(prefs,JSON.parse(localStorage.getItem(PKEY))||{});}catch(e){}
 
 const DOGS={pom:{fur:"#ffffff",line:"#d3c4b8",mz:"#fff7ef",ear:"#ffffff",inn:"#ffc9cf",name:"포메"},
@@ -419,18 +447,19 @@ const TH_LABEL={auto:"테마: 자동",dark:"테마: 다크",light:"테마: 라�
 function applyPrefs(){
   if(prefs.theme==="auto")delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme=prefs.theme;
-  $("th").textContent=TH_LABEL[prefs.theme];
-  $("snd").textContent=prefs.sound?"소리 켬":"소리 끔";
+  ["auto","light","dark"].forEach(k=>$("t-"+k).classList.toggle("on",prefs.theme===k));
+  $("v-on").classList.toggle("on",!!prefs.sound);$("v-off").classList.toggle("on",!prefs.sound);
   if(!DOGS[prefs.dog])prefs.dog="pom";
-  $("dogb").textContent="강아지: "+DOGS[prefs.dog].name;
+  ["pom","shiba"].forEach(k=>$("d-"+k).classList.toggle("on",prefs.dog===k));
   $("mascot").innerHTML=dogSvg(prefs.dog,"idle")+dogSvg(otherDog(prefs.dog),"happy");
   if(!answered&&$("buddy").innerHTML)setBuddy("idle");
   if(ctx)ctx.strokeStyle=ctx.fillStyle=getComputedStyle(document.body).color;
   try{localStorage.setItem(PKEY,JSON.stringify(prefs));}catch(e){}
 }
-$("th").onclick=()=>{prefs.theme={auto:"dark",dark:"light",light:"auto"}[prefs.theme];applyPrefs();};
-$("dogb").onclick=()=>{prefs.dog=otherDog(prefs.dog);applyPrefs();setBuddy(answered?"happy":"idle");};
-$("snd").onclick=()=>{prefs.sound=!prefs.sound;if(!prefs.sound)try{speechSynthesis.cancel();}catch(e){}applyPrefs();};
+["auto","light","dark"].forEach(k=>$("t-"+k).onclick=()=>{prefs.theme=k;applyPrefs();});
+["pom","shiba"].forEach(k=>{$("d-"+k).innerHTML='<span class="mini-dog" aria-hidden="true">'+dogSvg(k,"idle")+'</span>'+DOGS[k].name;$("d-"+k).onclick=()=>{prefs.dog=k;applyPrefs();setBuddy(answered?"happy":"idle");};});
+$("v-on").onclick=()=>{prefs.sound=true;applyPrefs();};
+$("v-off").onclick=()=>{prefs.sound=false;try{speechSynthesis.cancel();}catch(e){}applyPrefs();};
 function say(t){if(!prefs.sound)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=0.8;speechSynthesis.speak(u);}catch(e){}}
 function shuf(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
 
@@ -609,13 +638,13 @@ $("clr").onclick=()=>{
   if(c.dataset.c){rec={};persist();c.textContent="기록 지우기";delete c.dataset.c;if(set==="wrong")reset();else renderLog();}
   else{c.dataset.c="1";c.textContent="한 번 더 누르면 삭제";setTimeout(()=>{if(c.dataset.c){delete c.dataset.c;c.textContent="기록 지우기";}},4000);}
 };
-function setStyle(s){stylePick=s;["mix","card","type"].forEach(k=>$("a-"+k).classList.toggle("on",k===s));if(idx<deck.length&&!answered)show();}
+function setStyle(s){stylePick=s;prefs.style=s;try{localStorage.setItem(PKEY,JSON.stringify(prefs));}catch(e){}["mix","card","type"].forEach(k=>$("a-"+k).classList.toggle("on",k===s));if(idx<deck.length&&!answered)show();}
 $("a-mix").onclick=()=>setStyle("mix");
 $("a-card").onclick=()=>setStyle("card");
 $("a-type").onclick=()=>setStyle("type");
 $("tp").addEventListener("submit",submitTyped);
 $("ans").addEventListener("input",()=>{$("ans-err").textContent="";});
-function setMode(m){modePick=m;["mix","see","hear"].forEach(k=>$("m-"+k).classList.toggle("on",k===m));if(idx<deck.length&&!answered)show();}
+function setMode(m){modePick=m;prefs.mode=m;try{localStorage.setItem(PKEY,JSON.stringify(prefs));}catch(e){}["mix","see","hear"].forEach(k=>$("m-"+k).classList.toggle("on",k===m));if(idx<deck.length&&!answered)show();}
 $("m-mix").onclick=()=>setMode("mix");
 $("m-see").onclick=()=>setMode("see");
 $("m-hear").onclick=()=>setMode("hear");
@@ -628,13 +657,23 @@ function renderChart(){
   html+=cell(K.find(k=>k[1]==="n"))+cell()+cell()+cell()+cell();
   $("cgrid").innerHTML=html;
 }
-$("chart-btn").onclick=()=>{
-  const c=$("chart"),open=c.hidden;
-  if(open&&!$("cgrid").innerHTML)renderChart();
-  c.hidden=!open;
-  $("chart-btn").textContent=open?"전체 닫기":"전체 보기";
-  $("chart-btn").setAttribute("aria-expanded",String(open));
-};
+let mFrom=null;
+function openM(id){mFrom=document.activeElement;clearTimeout(autoNext);$(id).hidden=false;$(id).querySelector("button").focus({preventScroll:true});}
+function closeM(id){$(id).hidden=true;if(mFrom&&mFrom.focus)mFrom.focus({preventScroll:true});}
+$("chart-btn").onclick=()=>{if(!$("cgrid").innerHTML)renderChart();openM("chart");};
+$("set-btn").onclick=()=>openM("setm");
+$("chart-x").onclick=()=>closeM("chart");
+$("set-x").onclick=()=>closeM("setm");
+["chart","setm"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target===$(id))closeM(id);}));
+document.addEventListener("keydown",e=>{
+  if(!$("so").hidden)return;
+  const id=["chart","setm"].find(i=>!$(i).hidden);if(!id)return;
+  if(e.key==="Escape"){e.preventDefault();closeM(id);return;}
+  if(e.key!=="Tab")return;
+  const f=[...$(id).querySelectorAll("button")];const first=f[0],last=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+},true);
 function setScript(id,first){
   prefs.script=SCRIPTS[id]?id:"kata";loadScript(prefs.script);
   $("s-kata").classList.toggle("on",prefs.script==="kata");$("s-hira").classList.toggle("on",prefs.script==="hira");
@@ -692,6 +731,8 @@ $("s-kata").onclick=()=>setScript("kata");
 $("s-hira").onclick=()=>setScript("hira");
 setScript(prefs.script,true);
 applyPrefs();
+setMode(["mix","see","hear"].includes(prefs.mode)?prefs.mode:"mix");
+setStyle(["mix","card","type"].includes(prefs.style)?prefs.style:"mix");
 reset();
 connect();
 </script>
