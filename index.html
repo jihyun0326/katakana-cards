@@ -433,7 +433,28 @@ function applyPrefs(){
 ["pom","shiba"].forEach(k=>{$("d-"+k).innerHTML='<span class="mini-dog" aria-hidden="true">'+dogSvg(k,"idle")+'</span>'+DOGS[k].name;$("d-"+k).onclick=()=>{prefs.dog=k;applyPrefs();setBuddy(answered?"happy":"idle");};});
 $("v-on").onclick=()=>{prefs.sound=true;applyPrefs();};
 $("v-off").onclick=()=>{prefs.sound=false;try{speechSynthesis.cancel();}catch(e){}applyPrefs();};
-function say(t){if(!prefs.sound)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=0.8;speechSynthesis.speak(u);}catch(e){}}
+const FEMALE=/kyoko|o-?ren|google\s*日本語|nanami|haruka|ayumi|sayaka|mizuki|aoi|mayu|shiori|flo|sandy|shelley|female|女性|ja-jp-x-(htm|jab)/i;
+const MALE=/otoya|hattori|ichiro|keita|daichi|naoki|eddy|reed|rocko|grandpa|\bmale\b|男性|ja-jp-x-(jac|jad)/i;
+let jaVoice=null;
+function pickVoice(){
+  try{
+    const vs=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang));
+    jaVoice=vs.find(v=>FEMALE.test(v.name)&&!/grandma/i.test(v.name))||vs.find(v=>FEMALE.test(v.name))||vs.find(v=>!MALE.test(v.name))||null;
+  }catch(e){}
+}
+try{pickVoice();speechSynthesis.addEventListener("voiceschanged",pickVoice);}catch(e){}
+let sayT=null;
+function say(t){
+  if(!prefs.sound)return;
+  try{
+    speechSynthesis.cancel();clearTimeout(sayT);
+    if(!jaVoice)pickVoice();
+    // one kana alone lasts ~0.1s and sounds like a glitch: say it twice with a short pause, a little slower
+    const u=new SpeechSynthesisUtterance(t+"、"+t);
+    u.lang="ja-JP";u.rate=0.75;u.pitch=1.1;if(jaVoice)u.voice=jaVoice;
+    sayT=setTimeout(()=>speechSynthesis.speak(u),80);
+  }catch(e){}
+}
 function shuf(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
 
 function renderLog(){
