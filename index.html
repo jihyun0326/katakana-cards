@@ -208,9 +208,11 @@ h1{font-size:25px} .log h2,.chart h2{font-size:18px}
 .foot .draw-act[hidden]{display:none}
 .foot .draw-act .btn{height:40px;padding:0 14px}
 /* question card: one fixed height for every question type so nothing below jumps */
-.q.quiz{min-height:0;height:168px;padding:34px 16px 12px;gap:6px}
+.q.quiz{min-height:0;height:156px;padding:12px 16px;gap:4px}
+.q.quiz .tag{position:static}
+.tags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:2px}
 .q.quiz .hint{line-height:20px}
-.q.quiz .big{font-size:80px;line-height:1;height:84px;display:flex;align-items:center}
+.q.quiz .big{font-size:72px;line-height:1;height:76px;display:flex;align-items:center}
 .prac{height:40px;padding:0 18px;margin:2px 0 6px}
 .prac:not(.primary){border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
 .done{white-space:nowrap}
@@ -518,7 +520,8 @@ function show(){
   const grp=groupOf(cur[0]);
   opts=shuf(buildOpts(cur));
   const r=rec[cur[0]];
-  const tags=(grp?'<span class="tag l">헷갈리는 글자 '+grp.join(" · ")+'</span>':'')+(r&&r.w?'<span class="tag r">'+r.w+'번 틀림</span>':'');
+  let tags=(grp?'<span class="tag l">헷갈리는 글자 '+grp.join(" · ")+'</span>':'')+(r&&r.w?'<span class="tag r">'+r.w+'번 틀림</span>':'');
+  if(tags)tags='<div class="tags">'+tags+'</div>';
   if(mode==="see"){
     $("q").innerHTML=tags+'<span class="hint">이 글자는 어떻게 읽을까요?</span><span class="big">'+cur[0]+'</span>';
   }else{
@@ -531,7 +534,7 @@ function show(){
   if(style==="draw"){
     setupCanvas();revealed=false;
     $("ghost").hidden=true;$("dr-act1").hidden=false;$("dr-act2").hidden=true;$("dr-err").textContent="";
-    $("fb").className="fb";$("fb").textContent="아래 칸에 써보세요";
+    $("fb").className="fb";$("fb").textContent="칸에 써보세요";
     $("nx").hidden=true;
     return;
   }
@@ -585,7 +588,7 @@ $("cv").addEventListener("pointerdown",e=>{
   if(revealed||!ctx)return;e.preventDefault();
   drawing=true;$("cv").setPointerCapture(e.pointerId);last=pt(e);
   ctx.beginPath();ctx.arc(last.x,last.y,ctx.lineWidth/2,0,Math.PI*2);ctx.fill();
-  drawn=true;$("dr-err").textContent="";if(!revealed&&$("fb").textContent==="글자를 먼저 그려주세요")$("fb").textContent="아래 칸에 써보세요";
+  drawn=true;$("dr-err").textContent="";if(!revealed&&$("fb").textContent==="글자를 먼저 그려주세요")$("fb").textContent="칸에 써보세요";
 });
 $("cv").addEventListener("pointermove",e=>{
   if(!drawing)return;const p=pt(e);
