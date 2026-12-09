@@ -398,8 +398,9 @@ let mode="see",set="all",deck=[],idx=0,cur,opts,answered=false,sc=0,st=0,wrong=[
 const wrongPool=()=>K.filter(k=>rec[k[0]]&&rec[k[0]].w>0&&rec[k[0]].streak<2);
 
 const PKEY="kq_prefs_v1";
-let prefs={theme:"auto",sound:true,script:"kata",dog:"pom",mode:"mix",style:"mix"};
+let prefs={theme:"auto",sound:false,script:"kata",dog:"pom",mode:"mix",style:"mix"};
 try{Object.assign(prefs,JSON.parse(localStorage.getItem(PKEY))||{});}catch(e){}
+if(!prefs.soundOffV2){prefs.sound=false;prefs.soundOffV2=1;}
 
 const DOGS={pom:{fur:"#ffffff",line:"#d3c4b8",mz:"#fff7ef",ear:"#ffffff",inn:"#ffc9cf",name:"포메"},
   shiba:{fur:"#eea256",line:"#b9692a",mz:"#fff7ec",ear:"#eea256",inn:"#fff1e0",name:"시바"}};
@@ -449,9 +450,8 @@ function say(t){
   try{
     speechSynthesis.cancel();clearTimeout(sayT);
     if(!jaVoice)pickVoice();
-    // one kana alone lasts ~0.1s and sounds like a glitch: say it twice with a short pause, a little slower
-    const u=new SpeechSynthesisUtterance(t+"、"+t);
-    u.lang="ja-JP";u.rate=0.75;u.pitch=1.1;if(jaVoice)u.voice=jaVoice;
+    const u=new SpeechSynthesisUtterance(t);
+    u.lang="ja-JP";u.rate=0.8;if(jaVoice)u.voice=jaVoice;
     sayT=setTimeout(()=>speechSynthesis.speak(u),80);
   }catch(e){}
 }
